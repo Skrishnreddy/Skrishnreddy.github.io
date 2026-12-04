@@ -124,3 +124,15 @@
     render(slim);
   }).catch(function () { /* leave the section hidden */ });
 })();
+
+/* Copy-to-clipboard for the email address */
+(function () {
+  var btns = document.querySelectorAll("[data-copy]");
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-copy");
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, function () {});
+    });
+  });
+})();

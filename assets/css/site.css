@@ -363,3 +363,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .nav, .hero::before, .live, .footer, .hero__cta, .contact__actions { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- Email row ---------- */
+.contact__email { margin-top: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: clamp(18px, 2.4vw, 24px); font-weight: 600; letter-spacing: -0.01em; }
+.contact__email a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; word-break: break-all; }
+.copy { font: 500 13px var(--mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.copy:hover { color: var(--text); border-color: var(--line-strong); }
