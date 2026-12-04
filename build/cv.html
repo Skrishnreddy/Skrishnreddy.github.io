@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saikrishna G — CV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter Tight", Helvetica, Arial, sans-serif; color: #15181c; font-size: 9.6pt; line-height: 1.45; }
+  h1 { font-size: 22pt; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
+  .title { font-size: 11.5pt; color: #0f766e; font-weight: 600; margin-top: 2px; }
+  .contact { margin-top: 6px; color: #535b66; font-size: 9pt; }
+  .contact a { color: #15181c; text-decoration: none; }
+  h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: .1em; color: #0f766e; margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #d9d7cf; font-weight: 700; }
+  p { margin: 0; }
+  ul { margin: 4px 0 0; padding-left: 14px; }
+  li { margin: 2px 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .role { margin-top: 8px; break-inside: avoid; }
+  .role:first-of-type { margin-top: 0; }
+  .role h3 { font-size: 10.5pt; margin: 0; font-weight: 600; }
+  .org { color: #535b66; }
+  .when { color: #535b66; font-size: 9pt; white-space: nowrap; }
+  .skills { display: grid; grid-template-columns: 150px 1fr; gap: 3px 12px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: #2b3038; }
+  .proj { margin-top: 6px; break-inside: avoid; }
+  .proj strong { font-weight: 600; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .muted { color: #535b66; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Saikrishna G</h1>
+    <p class="title">DevSecOps &amp; Cloud Engineer</p>
+    <p class="contact">Bengaluru, India · <a href="https://skrishnreddy.github.io/">skrishnreddy.github.io</a> · <a href="https://www.linkedin.com/in/saikrishna-cloudops">linkedin.com/in/saikrishna-cloudops</a> · <a href="https://github.com/Skrishnreddy">github.com/Skrishnreddy</a></p>
+  </header>
+
+  <h2>Profile</h2>
+  <p>DevSecOps and cloud engineer with 4+ years across Azure, AWS and on-premises environments. I build CI/CD pipelines and infrastructure as code, run Kubernetes workloads, and secure integrations with managed identity, Key Vault, private networking and RBAC. Strong in root cause analysis: I trace failures through logs, metrics and network paths and drive them to resolution. I also build PandaShield, an AI-driven DevSecOps platform that validates AI-generated fixes in a sandbox before opening a pull request; I presented it at SREday Bangalore 2026.</p>
+
+  <h2>Experience</h2>
+  <div class="role">
+    <div class="row"><h3>Senior Software Engineer, DevSecOps <span class="org">· CitiusTech Healthcare Technologies, Bengaluru</span></h3><span class="when">Sep 2024 – Sep 2026</span></div>
+    <ul>
+      <li>Performed root cause analysis of production deployment and Azure Data Factory failures across cloud environments and drove them to resolution.</li>
+      <li>Analysed logs and metrics in Grafana, Prometheus, OpenTelemetry, Azure Monitor and Log Analytics to pinpoint the source of failures.</li>
+      <li>Configured network and identity for secure integrations: Private Endpoints, Self-Hosted Integration Runtime, Azure Key Vault, Managed Identity and RBAC.</li>
+      <li>Built secure SFTP-based healthcare data integrations using Azure Data Factory, Azure SQL and cloud storage.</li>
+      <li>Deployed applications on Azure Virtual Machines and App Service using Docker and Azure Container Registry.</li>
+      <li>Maintained Azure DevOps YAML CI/CD pipelines for automated build, test and deployment.</li>
+      <li>Automated infrastructure provisioning and operational tasks with Ansible, Python and Bash.</li>
+    </ul>
+  </div>
+  <div class="role">
+    <div class="row"><h3>System Engineer <span class="org">· Cisco Systems, via Adecco India, Bengaluru</span></h3><span class="when">May 2022 – Aug 2024</span></div>
+    <ul>
+      <li>Supported Cisco networking environments (switches, routers, LAN/WAN) and troubleshot connectivity during production incidents.</li>
+      <li>Administered Linux and Windows Server environments and supported VMware ESXi and vCenter infrastructure.</li>
+      <li>Handled production incidents, troubleshooting and change management in SLA-driven operations.</li>
+      <li>Provisioned and supported AWS infrastructure using Ansible and cloud-native services.</li>
+      <li>Supported Docker containerisation and Kubernetes deployments, and maintained Jenkins CI/CD pipelines.</li>
+      <li>Automated administration and operational tasks with PowerShell and Bash.</li>
+    </ul>
+  </div>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Cloud</dt><dd>Azure (VMs, App Service, Data Factory, Azure SQL, Container Registry, Key Vault, Monitor); AWS (EC2, VPC, Route 53, ALB, Auto Scaling, RDS, IAM, ECS Fargate, Lambda, CloudWatch); Google Cloud (Cloud Run, Firestore)</dd>
+    <dt>IaC &amp; automation</dt><dd>Terraform, Ansible, Packer, CloudFormation, ARM templates, PowerShell, Bash, Python</dd>
+    <dt>Containers</dt><dd>Kubernetes (AKS, EKS), Docker, Helm</dd>
+    <dt>CI/CD</dt><dd>Azure DevOps Pipelines, Jenkins, GitHub Actions, AWS CodePipeline</dd>
+    <dt>Security</dt><dd>SonarQube, Trivy, secrets management, RBAC, Managed Identity, OSV dependency advisories</dd>
+    <dt>Observability</dt><dd>Grafana, Prometheus, OpenTelemetry, ELK, Splunk, Azure Monitor, Log Analytics, CloudWatch</dd>
+    <dt>Networking &amp; systems</dt><dd>TCP/IP, DNS, routing, LAN/WAN, Cisco switches and routers, VMware vSphere/ESXi, vCenter, Linux (Ubuntu, RHEL, CentOS), Windows Server</dd>
+    <dt>Operations</dt><dd>Incident management, change management, SLA-driven support, root cause analysis</dd>
+  </dl>
+
+  <h2>Projects</h2>
+  <div class="proj"><strong>PandaShield, AI-driven DevSecOps platform</strong> <span class="muted">· personal project, 2026</span><br>Python/FastAPI platform that detects vulnerabilities, generates AI fixes and validates them in an isolated sandbox before a pull request. Multi-tenant React app, worker queue, OSV advisories, TOTP MFA. Shortlisted for BITSoM Vertex Builders’ Pitch Fest 2026.</div>
+  <div class="proj"><strong>DevOpsLab</strong> <span class="muted">· open source</span><br>Local-first Kubernetes playground on a three-node kind cluster (Colima) with hardened browser terminals, a Kubernetes explorer and a multi-service lab app. github.com/Skrishnreddy/devopslab</div>
+  <div class="proj"><strong>AWS DevOps reference build</strong><br>Reusable Terraform RDS module for dev/stage/prod; S3 → Lambda → DynamoDB pipeline with SQS dead-letter queue; ECS Fargate deployed from Jenkins and GitHub Actions; CloudWatch dashboards and alarms.</div>
+  <div class="proj"><strong>Windows automation &amp; AWS high availability</strong><br>Standardised Windows Server images with Packer and Ansible; HA architecture with VPC, Route 53, ALB, Auto Scaling, EC2 and RDS.</div>
+  <div class="proj"><strong>Multi-environment Kubernetes delivery</strong><br>Helm-based deployments across Dev, QA and Production with Jenkins and GitHub Actions, with automated environment configuration.</div>
+
+  <div class="two">
+    <div>
+      <h2>Certifications</h2>
+      <ul>
+        <li>Microsoft Certified: DevOps Engineer Expert (AZ&#8209;400)</li>
+        <li>Microsoft Certified: Azure Administrator Associate (AZ&#8209;104)</li>
+        <li>Microsoft Certified: Azure Fundamentals (AZ&#8209;900)</li>
+        <li>AWS Certified Cloud Practitioner (CLF-C02)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Speaking &amp; competitions</h2>
+      <ul>
+        <li>Speaker, SREday Bangalore 2026: AI-Driven SRE, Autonomous Remediation with PandaShield</li>
+        <li>Shortlisted, BITSoM Vertex Builders’ Pitch Fest 2026</li>
+        <li>Builds for Google Cloud AI Builder Cup 2026 and Snowflake CoCo CLI Hackathon (GCC 2026)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="row"><p><strong>Bachelor of Engineering, Mechanical Engineering</strong> · M.S. Engineering College, Bengaluru (VTU)</p><span class="when">2021</span></div>
+</body>
+</html>

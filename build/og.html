@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #0b0d10; color: #e9ebee; font-family: "Inter Tight", sans-serif;
+    position: relative; padding: 72px 80px; box-sizing: border-box;
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(#242a33 1px, transparent 1px), linear-gradient(90deg, #242a33 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 85% 20%, #000 10%, transparent 70%);
+    opacity: .6;
+  }
+  .rel { position: relative; }
+  .top { display: flex; align-items: center; gap: 16px; font-family: "JetBrains Mono", monospace; color: #9aa3af; font-size: 22px; }
+  .mark { width: 56px; height: 56px; border-radius: 15px; background: #e9ebee; color: #0b0d10; display: grid; place-items: center; font-weight: 700; font-size: 22px; font-family: "Inter Tight"; }
+  h1 { font-size: 92px; letter-spacing: -0.04em; margin: 64px 0 0; font-weight: 600; line-height: 1; }
+  p { font-size: 38px; margin: 22px 0 0; color: #9aa3af; letter-spacing: -0.02em; }
+  p em { font-style: normal; color: #5eead4; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 22px; color: #6b7480; }
+  .foot b { color: #5eead4; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="rel top"><span class="mark">SG</span>skrishnreddy.github.io</div>
+  <h1 class="rel">Saikrishna G</h1>
+  <p class="rel">DevSecOps &amp; Cloud Engineer. <em>Secure by default.</em></p>
+  <div class="foot"><span>Azure · AWS · Kubernetes · Terraform</span><span><b>●</b> Bengaluru</span></div>
+</body>
+</html>
