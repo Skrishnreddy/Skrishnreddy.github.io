@@ -10,7 +10,7 @@ Hand-written static site: HTML, CSS and a small amount of vanilla JavaScript. No
 | `assets/css/site.css` | Styles (dark and light themes) |
 | `assets/js/main.js` | Theme toggle, active nav, reveal, live GitHub repositories |
 | `cv/Saikrishna-G-CV.pdf` | Downloadable CV |
-| `build/` | Sources for the CV PDF, social image and touch icon |
+| `build/` | Sources for the CV PDF, social image and touch icon; `stamp-assets.sh` cache-busts CSS/JS URLs (run before committing asset changes) |
 
 ## Rebuild the CV PDF and social image
 
