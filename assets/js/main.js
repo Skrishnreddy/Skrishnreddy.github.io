@@ -67,7 +67,7 @@
 
   /* Live GitHub repositories (progressive enhancement; section stays hidden on failure) */
   var USER = "Skrishnreddy";
-  var SKIP = { "skrishnreddy": 1, "skrishnreddy.github.io": 1 };
+  var SKIP = { "skrishnreddy": 1, "skrishnreddy.github.io": 1, "aegisops-demo-vulnerable-app": 1, "saikrishnag.github.io": 1 };
   var box = document.getElementById("github-live");
   var list = document.getElementById("github-list");
   if (!box || !list || !window.fetch) return;
@@ -103,7 +103,7 @@
     box.hidden = false;
   }
 
-  var KEY = "gh-repos-v1";
+  var KEY = "gh-repos-v2";
   try {
     var cached = JSON.parse(sessionStorage.getItem(KEY) || "null");
     if (cached && Date.now() - cached.t < 30 * 60 * 1000) { render(cached.d); return; }

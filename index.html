@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=9d9aa2b0c1">
+<link rel="stylesheet" href="/assets/css/site.css?v=586b878e71">
 <script>
   (function () {
     try {
@@ -41,7 +41,8 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Saikrishna G",
-  "jobTitle": "DevSecOps & Cloud Engineer",
+  "jobTitle": "Senior Engineer, IT Operations",
+  "worksFor": {"@type": "Organization", "name": "Siemens Healthineers"},
   "url": "https://skrishnreddy.github.io/",
   "image": "https://skrishnreddy.github.io/assets/img/portrait-960.jpg",
   "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"},
@@ -59,7 +60,7 @@
   "sameAs": ["https://github.com/Skrishnreddy", "https://www.linkedin.com/in/saikrishna-cloudops"]
 }
 </script>
-<script src="/assets/js/main.js?v=ca10d9249a" defer></script>
+<script src="/assets/js/main.js?v=5f7cc832f7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -96,9 +97,9 @@
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Senior Software Engineer, DevSecOps · CitiusTech</p>
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Senior Engineer, IT Operations · Siemens Healthineers</p>
         <h1 id="hero-title" class="hero__title">I build cloud infrastructure that is <em>secure by default</em>, and I find the real cause when it breaks.</h1>
-        <p class="hero__lead">I’m <strong>Saikrishna G</strong>, a DevSecOps &amp; cloud engineer in Bengaluru. 4+ years across Azure, AWS and on-premises networks: CI/CD, Kubernetes, infrastructure as code and production support for healthcare and enterprise systems. On my own time I build <a href="#pandashield">PandaShield</a>, a DevSecOps platform where AI only acts on evidence a scanner has verified.</p>
+        <p class="hero__lead">I’m <strong>Saikrishna G</strong>, a DevSecOps &amp; cloud engineer in Bengaluru, now in infrastructure operations at Siemens Healthineers. 4+ years across Azure, AWS and on-premises networks: CI/CD, Kubernetes, infrastructure as code and production support for healthcare and enterprise systems. On my own time I build <a href="#pandashield">PandaShield</a>, a DevSecOps platform where AI only acts on evidence a scanner has verified.</p>
         <div class="hero__cta">
           <a class="btn" href="#work">See selected work <span aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="/cv/Saikrishna-G-CV.pdf" download>Download CV</a>
@@ -126,7 +127,7 @@
 
     <div class="wrap">
       <ul class="facts" aria-label="Highlights">
-        <li><span class="facts__k">Experience</span><span class="facts__v">4+ years · Cisco, CitiusTech</span></li>
+        <li><span class="facts__k">Experience</span><span class="facts__v">4+ years · Siemens Healthineers, CitiusTech, Cisco</span></li>
         <li><span class="facts__k">Certified</span><span class="facts__v">AZ&#8209;400 · AZ&#8209;104 · AZ&#8209;900 · AWS CCP</span></li>
         <li><span class="facts__k">Shortlisted</span><span class="facts__v">BITSoM Vertex Builders’ Pitch Fest 2026</span></li>
         <li><span class="facts__k">Hackathons</span><span class="facts__v">Google Cloud, Snowflake, PromptWars</span></li>
@@ -159,92 +160,88 @@
       <header class="section__head">
         <p class="kicker mono">01 / Selected work</p>
         <h2 id="work-title">Things I have built, and what they actually do today.</h2>
-        <p class="section__intro">Every status below is stated plainly. Where something is unfinished or private, it says so.</p>
+        <p class="section__intro">Each project shows its architecture, my part and an honest status: complete, in progress or experimental. Where something is unfinished, private or offline, it says so.</p>
       </header>
 
       <article class="case case--feature" id="pandashield">
         <div class="case__meta">
-          <p class="mono case__tag">Flagship · Personal project · 2026</p>
+          <p class="mono case__tag">Flagship · Personal product · 2026</p>
           <h3>PandaShield</h3>
           <p class="case__one">An AI-driven DevSecOps platform: find vulnerabilities, propose fixes, and prove each fix in a sandbox before it becomes a pull request.</p>
-          <p class="status"><span class="status__dot status__dot--amber" aria-hidden="true"></span>In private development · Presented at SREday Bangalore 2026 · Shortlisted, BITSoM Vertex Builders’ Pitch Fest 2026</p>
+          <p class="status"><span class="status__dot status__dot--amber" aria-hidden="true"></span>In active development, private repository · Presented at SREday Bangalore 2026 · Shortlisted, BITSoM Vertex Builders’ Pitch Fest 2026</p>
         </div>
         <div class="case__body">
+          <ol class="arch" aria-label="Architecture"><li>Repo / upload</li><li>Scanners: code, secrets, OSV deps</li><li>Worker queue</li><li>AI fix + safety gates</li><li>Sandbox validation</li><li>Pull request</li></ol>
           <dl class="case__grid">
-            <div>
-              <dt>Problem</dt>
-              <dd>Security scanners produce long lists that teams ignore, and AI assistants alone can invent vulnerabilities that do not exist.</dd>
-            </div>
-            <div>
-              <dt>What I built</dt>
-              <dd>A Python/FastAPI platform with a multi-tenant web app, a queue of assessment workers, dependency advisories from OSV, and AI-generated fixes that are validated in an isolated analysis container before anything reaches a repository.</dd>
-            </div>
-            <div>
-              <dt>Engineering choices</dt>
-              <dd>Tenant-scoped API with server-side sessions, CSRF protection and TOTP multi-factor sign-in; analysis runs in a separate sandbox; the AI only reasons over findings that deterministic scanners produced.</dd>
-            </div>
+            <div><dt>Problem</dt><dd>Security scanners produce long lists that teams ignore, and AI assistants alone can invent vulnerabilities that do not exist.</dd></div>
+            <div><dt>What it does</dt><dd>Scans repositories, generates fixes behind safety gates, validates them in an isolated analysis container, and opens pull requests on GitHub, Azure DevOps or CodeCommit. A multi-tenant web app sits on top.</dd></div>
+            <div><dt>My part</dt><dd>Sole builder: FastAPI backend, PostgreSQL with Alembic migrations, React/TypeScript app, tenant-scoped API with server-side sessions, CSRF and TOTP MFA, Docker-based sandboxing, and 130+ test files.</dd></div>
           </dl>
-          <ul class="chips" aria-label="Technologies">
-            <li>Python</li><li>FastAPI</li><li>React + TypeScript</li><li>PostgreSQL</li><li>Docker sandboxing</li><li>OSV advisories</li><li>LLM remediation</li>
-          </ul>
-          <p class="case__links"><a class="link" href="https://github.com/Skrishnreddy/pandashield-ai-hackathon">Public hackathon edition on GitHub <span aria-hidden="true">↗</span></a></p>
+          <ul class="chips" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>React + TypeScript</li><li>Docker sandboxing</li><li>OSV advisories</li><li>LLM remediation</li></ul>
+          <p class="case__links"><span class="muted-note">The code is a private product. The public hackathon edition is below.</span></p>
         </div>
       </article>
 
       <div class="cases">
-        <article class="case">
-          <p class="mono case__tag">Open source · Kubernetes</p>
+        <article class="case" id="devopslab">
+          <p class="mono case__tag">Open source · Kubernetes · Platform</p>
           <h3>DevOpsLab</h3>
-          <p class="case__one">A local-first DevOps and Kubernetes playground. It runs a real three-node kind cluster on a laptop so people can deploy, break and troubleshoot production-style apps.</p>
-          <ul class="case__points">
-            <li>One-command cluster on Colima with ingress and metrics-server, started and stopped from the UI</li>
-            <li>Browser terminals for Linux, Kubernetes and Docker, each in a hardened sandbox</li>
-            <li>Kubernetes explorer with live logs, and a multi-service shop lab (React, FastAPI, PostgreSQL, Redis)</li>
-          </ul>
-          <p class="status"><span class="status__dot status__dot--amber" aria-hidden="true"></span>Phase 4 of 11 · lessons and AI teacher on Ollama planned</p>
-          <ul class="chips"><li>kind</li><li>Colima</li><li>Python</li><li>Ollama</li></ul>
+          <p class="case__one">A local-first DevOps and Kubernetes lab. It runs a real three-node kind cluster on a laptop so engineers can deploy, break and troubleshoot production-style apps.</p>
+          <ol class="arch" aria-label="Architecture"><li>React UI</li><li>FastAPI</li><li>Colima VM</li><li>kind (3 nodes)</li><li>CloudMart namespace</li></ol>
+          <dl class="case__grid case__grid--sm">
+            <div><dt>Problem</dt><dd>Learning Kubernetes on slides or a shared cloud sandbox hides the parts that break in real life.</dd></div>
+            <div><dt>What it does</dt><dd>One command brings up Colima and a 3-node kind cluster. Sandboxed browser terminals (Linux, Kubernetes, Docker), a Kubernetes explorer with live logs, and a 4-tier “CloudMart” lab.</dd></div>
+            <div><dt>My part</dt><dd>Designed and built it end to end. CI runs ruff, pytest, tsc, ShellCheck, kustomize render and gitleaks, with SHA-pinned Actions.</dd></div>
+          </dl>
+          <figure class="shot">
+            <picture><source srcset="/assets/img/projects/devopslab-dashboard.webp" type="image/webp"><img src="/assets/img/projects/devopslab-dashboard.jpg" width="1200" height="833" alt="DevOpsLab dashboard showing live infrastructure health checks and learning progress" loading="lazy" decoding="async"></picture>
+            <figcaption>The real dashboard. Nothing is mocked: here it reports the cluster as offline and tells you the command that fixes it.</figcaption>
+          </figure>
+          <p class="status"><span class="status__dot status__dot--amber" aria-hidden="true"></span>In progress: phase 4 of 11. Lessons, troubleshooting scenarios and an Ollama AI teacher are planned, not built.</p>
+          <ul class="chips"><li>kind</li><li>Colima</li><li>FastAPI</li><li>React + TS</li><li>kustomize</li><li>GitHub Actions</li></ul>
           <p class="case__links"><a class="link" href="https://github.com/Skrishnreddy/devopslab">Repository <span aria-hidden="true">↗</span></a></p>
         </article>
-
-        <article class="case">
+        <article class="case" id="bites">
+          <p class="mono case__tag">Kubernetes · Hands-on build</p>
+          <h3>Bengaluru Bites on Kubernetes</h3>
+          <p class="case__one">A three-tier app run the way production clusters run it: a FastAPI API, PostgreSQL with persistent storage, and an nginx front end, plus the operational features around them.</p>
+          <ol class="arch" aria-label="Architecture"><li>Ingress</li><li>nginx</li><li>API pods (HPA 2–6)</li><li>postgres-0 StatefulSet</li><li>PVC + CronJob backups</li></ol>
+          <dl class="case__grid case__grid--sm">
+            <div><dt>Problem</dt><dd>Most Kubernetes demos stop at one Deployment. Real services need state, scaling, backups and network isolation.</dd></div>
+            <div><dt>What it does</dt><dd>StatefulSet Postgres on a PVC, rolling updates with probes, HPA scaling the API from 2 to 6 pods, a CronJob backup every 6 hours, Ingress, and default-deny NetworkPolicies. Assembled with Kustomize.</dd></div>
+            <div><dt>My part</dt><dd>Wrote the API, Dockerfile and all 12 manifests. Hardened the pods: non-root users and a read-only root filesystem.</dd></div>
+          </dl>
+          <p class="status"><span class="status__dot" aria-hidden="true"></span>Complete. Built and run on a local Docker Desktop cluster; not a hosted service.</p>
+          <ul class="chips"><li>Kubernetes</li><li>FastAPI</li><li>PostgreSQL</li><li>nginx</li><li>HPA</li><li>Kustomize</li></ul>
+          <p class="case__links"><span class="muted-note">Repository being published</span></p>
+        </article>
+        <article class="case" id="aws">
           <p class="mono case__tag">AWS · Infrastructure as code</p>
-          <h3>AWS DevOps reference build</h3>
-          <p class="case__one">An end-to-end AWS delivery setup written as reusable Terraform, with monitoring, a serverless pipeline and containers on ECS.</p>
-          <ul class="case__points">
-            <li>Reusable RDS module with separate dev, stage and prod stacks</li>
-            <li>S3 → Lambda → DynamoDB ingestion with an SQS dead-letter queue, EventBridge and alarms</li>
-            <li>ECS Fargate deploys from both Jenkins and GitHub Actions; CloudWatch dashboards for EC2, RDS and S3</li>
-          </ul>
-          <p class="status"><span class="status__dot" aria-hidden="true"></span>Complete</p>
-          <ul class="chips"><li>Terraform</li><li>ECS Fargate</li><li>Lambda</li><li>CloudWatch</li><li>Jenkins</li></ul>
+          <h3>AWS delivery platform in Terraform</h3>
+          <p class="case__one">An end-to-end AWS setup written as reusable Terraform: databases per environment, monitoring, an event-driven pipeline and containers on ECS.</p>
+          <ol class="arch" aria-label="Architecture"><li>S3</li><li>Lambda</li><li>DynamoDB + SQS DLQ</li><li>EventBridge</li><li>ECR → ECS Fargate</li></ol>
+          <dl class="case__grid case__grid--sm">
+            <div><dt>Problem</dt><dd>Hand-built AWS environments drift apart and are hard to recreate.</dd></div>
+            <div><dt>What it does</dt><dd>A reusable RDS module with dev, stage and prod stacks; CloudWatch dashboards and alarms; S3 → Lambda → DynamoDB with an SQS dead-letter queue and EventBridge Pipes; ECS Fargate behind an ALB.</dd></div>
+            <div><dt>My part</dt><dd>Wrote the Terraform (about 40 resources) and the delivery pipelines: Jenkins and GitHub Actions both build to ECR and deploy to ECS.</dd></div>
+          </dl>
+          <p class="status"><span class="status__dot" aria-hidden="true"></span>Complete.</p>
+          <ul class="chips"><li>Terraform</li><li>ECS Fargate</li><li>Lambda</li><li>DynamoDB</li><li>CloudWatch</li><li>Jenkins</li></ul>
           <p class="case__links"><a class="link" href="https://github.com/Skrishnreddy/aws-devops-assignment">Repository <span aria-hidden="true">↗</span></a></p>
         </article>
-
-        <article class="case">
+        <article class="case" id="hackathon">
           <p class="mono case__tag">Google Cloud AI Builder Cup 2026</p>
           <h3>PandaShield AI, hackathon edition</h3>
           <p class="case__one">A from-scratch build for the hackathon: deterministic scanners verify findings, then Gemini explains, prioritises and proposes fixes.</p>
-          <ul class="case__points">
-            <li>35 code rules, secret detection with redaction, and dependency CVEs from OSV.dev</li>
-            <li>Any finding the model returns that the scanners did not produce is discarded</li>
-            <li>Cloud Run with its own least-privilege service account; Firebase Auth and Firestore rules per user</li>
-          </ul>
-          <p class="status"><span class="status__dot" aria-hidden="true"></span>Submitted</p>
-          <ul class="chips"><li>Gemini on Vertex AI</li><li>Cloud Run</li><li>Firestore</li><li>Node.js</li><li>React</li></ul>
+          <ol class="arch" aria-label="Architecture"><li>React SPA</li><li>Cloud Run API</li><li>Scanners</li><li>Gemini triage</li><li>Firestore</li></ol>
+          <dl class="case__grid case__grid--sm">
+            <div><dt>Problem</dt><dd>An AI reviewer on its own can make up vulnerabilities.</dd></div>
+            <div><dt>What it does</dt><dd>SAST rules, secret detection with redaction and OSV.dev dependency CVEs; Gemini only sees findings the scanners verified, and anything it invents is dropped.</dd></div>
+            <div><dt>My part</dt><dd>Built it solo: Express API, React SPA, Firestore rules, and a single non-root Cloud Run container with a least-privilege service account and no API keys.</dd></div>
+          </dl>
+          <p class="status"><span class="status__dot" aria-hidden="true"></span>Submitted. The demo deployment is offline; the code and architecture are in the repository.</p>
+          <ul class="chips"><li>Gemini on Vertex AI</li><li>Cloud Run</li><li>Firestore</li><li>Firebase Auth</li><li>Node.js</li></ul>
           <p class="case__links"><a class="link" href="https://github.com/Skrishnreddy/pandashield-ai-hackathon">Repository <span aria-hidden="true">↗</span></a></p>
-        </article>
-
-        <article class="case">
-          <p class="mono case__tag">Snowflake CoCo CLI Hackathon · GCC 2026</p>
-          <h3>SnowShield</h3>
-          <p class="case__one">A risk, fraud and regulatory intelligence copilot built on Snowflake Cortex AI, with custom CoCo CLI skills and a Streamlit dashboard.</p>
-          <ul class="case__points">
-            <li>Audit-log, compliance-framework and code-finding data modelled in Snowflake</li>
-            <li>Cortex LLM functions for risk triage, mapped to GDPR, PCI-DSS and SOC 2 controls</li>
-          </ul>
-          <p class="status"><span class="status__dot" aria-hidden="true"></span>Submitted</p>
-          <ul class="chips"><li>Snowflake Cortex</li><li>Streamlit</li><li>Python</li></ul>
-          <p class="case__links"><a class="link" href="https://github.com/Skrishnreddy/SnowShield-CoCo-Copilot">Repository <span aria-hidden="true">↗</span></a></p>
         </article>
       </div>
 
@@ -252,16 +249,16 @@
         <h3 class="more__title">More builds</h3>
         <ul class="more__list">
           <li>
-            <a href="https://github.com/Skrishnreddy/gemini-journal"><span class="more__name">Gemini Journal</span><span class="more__desc">Authenticated AI journaling app on Cloud Run with Firestore, Firebase Auth and Secret Manager. Google Cloud Gen AI Academy APAC, cohort 3.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Skrishnreddy/gemini-journal"><span class="more__name">Gemini Journal</span><span class="more__desc">React + Express app for Cloud Run with Firebase Auth, Firestore, Secret Manager and Gemini. Google Cloud Gen AI Academy APAC, cohort 3. Complete.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
           </li>
           <li>
-            <a href="https://github.com/Skrishnreddy/stadiumops-ai"><span class="more__name">StadiumOps AI</span><span class="more__desc">Incident triage assistant for stadium operations: Gemini structured output with a local fallback classifier and human sign-off. PromptWars Challenge 04.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Skrishnreddy/stadiumops-ai"><span class="more__name">StadiumOps AI</span><span class="more__desc">FastAPI + React incident triage: Gemini classification with a regex fallback, SOP lookup and human sign-off, with pytest tests. PromptWars Challenge 04. Complete.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
           </li>
           <li>
-            <a href="https://github.com/Skrishnreddy/mynewapp"><span class="more__name">Spring Boot on EKS</span><span class="more__desc">CodePipeline and CodeBuild CI/CD producing a Docker image deployed to Amazon EKS with Kubernetes manifests.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Skrishnreddy/SnowShield-CoCo-Copilot"><span class="more__name">SnowShield</span><span class="more__desc">Snowflake CoCo CLI Hackathon (GCC 2026) demo: a Streamlit risk dashboard that calls Snowflake Cortex. It runs on mock data by default. Experimental.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
           </li>
           <li>
-            <a href="https://github.com/Skrishnreddy/Ansible-RealTime-Projects"><span class="more__name">Ansible playbooks</span><span class="more__desc">Hands-on playbooks for Jenkins, Prometheus as a service and MySQL backups, with a Vagrant lab.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Skrishnreddy/mynewapp"><span class="more__name">Spring Boot on EKS</span><span class="more__desc">Learning project: CodeBuild and CodePipeline producing a Docker image, with Kubernetes manifests for Amazon EKS. Experimental.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
           </li>
         </ul>
       </div>
@@ -288,8 +285,9 @@
         <aside class="qf" aria-label="Quick facts">
           <p class="qf__title mono">profile.yaml</p>
           <dl>
-            <div><dt>role</dt><dd>Senior Software Engineer, DevSecOps</dd></div>
-            <div><dt>company</dt><dd>CitiusTech Healthcare Technologies</dd></div>
+            <div><dt>role</dt><dd>Senior Engineer, IT Operations</dd></div>
+            <div><dt>company</dt><dd>Siemens Healthineers</dd></div>
+            <div><dt>previously</dt><dd>CitiusTech (DevSecOps), Cisco (systems)</dd></div>
             <div><dt>experience</dt><dd>4+ years</dd></div>
             <div><dt>based_in</dt><dd>Bengaluru, India</dd></div>
             <div><dt>languages</dt><dd lang="mul">English, Kannada (ಕನ್ನಡ), Telugu (తెలుగు), Hindi (हिन्दी)</dd></div>
@@ -299,13 +297,21 @@
         </aside>
         <div class="story__text">
         <p>I trained as a mechanical engineer, which is where I learned to think in systems: loads, tolerances and failure modes. I moved into infrastructure because the same thinking applies to networks and clouds. My first years at Cisco were hands-on with switches, routers, Linux, Windows Server and VMware, handling incidents against SLAs. That taught me to trace a failure through every layer before touching anything.</p>
-        <p>At CitiusTech I work on healthcare data platforms in Azure, where security and auditability are not optional. My focus is the space between operations and security: pipelines that block risky changes early, infrastructure defined in code, and tooling that tells engineers exactly what to fix.</p>
+        <p>At CitiusTech I worked on healthcare data platforms in Azure, where security and auditability are not optional. In November 2026 I joined Siemens Healthineers as a Senior Engineer in IT Operations. My focus is the space between operations and security: pipelines that block risky changes early, infrastructure defined in code, and tooling that tells engineers exactly what to fix.</p>
         </div>
       </div>
 
       <ol class="timeline">
+        <li class="role role--now">
+          <div class="role__when mono">Nov 2026 — Present</div>
+          <div class="role__body">
+            <h3>Senior Engineer, IT Operations</h3>
+            <p class="role__org">Siemens Healthineers</p>
+            <p class="role__note">Infrastructure IT operations for a global healthcare technology company. I joined in November 2026; details of internal systems stay internal.</p>
+          </div>
+        </li>
         <li class="role">
-          <div class="role__when mono">Sep 2024 — Present</div>
+          <div class="role__when mono">Sep 2024 — Sep 2026</div>
           <div class="role__body">
             <h3>Senior Software Engineer, DevSecOps</h3>
             <p class="role__org">CitiusTech Healthcare Technologies · Bengaluru</p>

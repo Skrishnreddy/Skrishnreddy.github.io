@@ -465,3 +465,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .float, .pulse::after, .flow__steps::after { animation: none !important; }
 }
+
+/* Current role marker */
+.role--now .role__when { color: var(--accent); }
+.role--now .role__when::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; box-shadow: 0 0 0 3px var(--accent-soft); vertical-align: 1px; }
+.role__note { margin-top: 12px; color: var(--muted); font-size: 15.5px; max-width: 62ch; }
+
+/* ---------- Architecture strip ---------- */
+.arch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 2px 0 4px; font-family: var(--mono); font-size: 12px; }
+.arch li { position: relative; white-space: nowrap; color: var(--text); padding: 5px 9px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--surface-2); }
+.arch li:not(:last-child)::after { content: "→"; position: absolute; right: -17px; top: 50%; transform: translateY(-50%); color: var(--accent); }
+.case__grid--sm { gap: 12px; }
+.case__grid--sm dd { font-size: 15px; }
+.muted-note { color: var(--faint); font-size: 14px; }
+.shot { margin: 4px 0 0; }
+.shot img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.shot figcaption { margin-top: 8px; color: var(--faint); font-size: 13px; }
+@media (max-width: 560px) { .arch li { white-space: normal; } }
