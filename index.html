@@ -43,6 +43,7 @@
   "name": "Saikrishna G",
   "jobTitle": "DevSecOps & Cloud Engineer",
   "url": "https://skrishnreddy.github.io/",
+  "image": "https://skrishnreddy.github.io/assets/img/portrait-960.jpg",
   "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN"},
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "M.S. Engineering College, Bengaluru (VTU)"},
   "knowsAbout": ["DevSecOps", "Microsoft Azure", "Amazon Web Services", "Kubernetes", "Terraform", "Ansible", "CI/CD", "Site Reliability Engineering", "Application Security"],
@@ -91,9 +92,15 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>DevSecOps &amp; Cloud Engineer · Bengaluru</p>
+        <div class="who">
+          <picture>
+            <source srcset="/assets/img/avatar-96.webp 1x, /assets/img/avatar-192.webp 2x" type="image/webp">
+            <img class="who__img" src="/assets/img/avatar-192.jpg" width="52" height="52" alt="Portrait of Saikrishna G" fetchpriority="high">
+          </picture>
+          <p class="who__text"><span class="who__name">Saikrishna G</span><span class="who__role"><span class="dot" aria-hidden="true"></span>DevSecOps &amp; Cloud Engineer · Bengaluru</span></p>
+        </div>
         <h1 id="hero-title" class="hero__title">I build cloud infrastructure that is <em>secure by default</em>, and I find the real cause when it breaks.</h1>
-        <p class="hero__lead">Saikrishna G. 4+ years across Azure, AWS and on-premises networks: CI/CD, Kubernetes, infrastructure as code and production support for healthcare and enterprise systems. On my own time I build <a href="#pandashield">PandaShield</a>, a DevSecOps platform where AI only acts on evidence a scanner has verified.</p>
+        <p class="hero__lead">4+ years across Azure, AWS and on-premises networks: CI/CD, Kubernetes, infrastructure as code and production support for healthcare and enterprise systems. On my own time I build <a href="#pandashield">PandaShield</a>, a DevSecOps platform where AI only acts on evidence a scanner has verified.</p>
         <div class="hero__cta">
           <a class="btn" href="#work">See selected work</a>
           <a class="btn btn--ghost" href="/cv/Saikrishna-G-CV.pdf" download>Download CV (PDF)</a>
@@ -258,8 +265,17 @@
       </header>
 
       <div class="story">
+        <figure class="portrait">
+          <picture>
+            <source srcset="/assets/img/portrait-480.webp 480w, /assets/img/portrait-960.webp 960w" sizes="(max-width: 820px) 100vw, 340px" type="image/webp">
+            <img src="/assets/img/portrait-960.jpg" srcset="/assets/img/portrait-480.jpg 480w, /assets/img/portrait-960.jpg 960w" sizes="(max-width: 820px) 100vw, 340px" width="960" height="1200" alt="Saikrishna G in a dark blazer, seated in an office" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="mono">Saikrishna G · Bengaluru</figcaption>
+        </figure>
+        <div class="story__text">
         <p>I trained as a mechanical engineer, which is where I learned to think in systems: loads, tolerances and failure modes. I moved into infrastructure because the same thinking applies to networks and clouds. My first years at Cisco were hands-on with switches, routers, Linux, Windows Server and VMware, handling incidents against SLAs. That taught me to trace a failure through every layer before touching anything.</p>
         <p>At CitiusTech I worked on healthcare data platforms in Azure, where security and auditability are not optional. Today I focus on the space between operations and security: pipelines that block risky changes early, infrastructure defined in code, and tooling that tells engineers exactly what to fix.</p>
+        </div>
       </div>
 
       <ol class="timeline">
