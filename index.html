@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css?v=586b878e71">
+<link rel="stylesheet" href="/assets/css/motion.css?v=2">
 <script>
   (function () {
     try {
@@ -52,7 +53,8 @@
     {"@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: DevOps Engineer Expert (AZ-400)"},
     {"@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Administrator Associate (AZ-104)"},
     {"@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Fundamentals (AZ-900)"},
-    {"@type": "EducationalOccupationalCredential", "name": "AWS Certified Cloud Practitioner (CLF-C02)"}
+    {"@type": "EducationalOccupationalCredential", "name": "AWS Certified Cloud Practitioner (CLF-C02)"},
+    {"@type": "EducationalOccupationalCredential", "name": "nasscom AI-Assisted Coding Developer Workshop"}
   ],
   "email": "mailto:krishnamadhu162308@gmail.com",
   "telephone": "+919945790227",
@@ -61,6 +63,7 @@
 }
 </script>
 <script src="/assets/js/main.js?v=5f7cc832f7" defer></script>
+<script src="/assets/js/motion.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -128,7 +131,7 @@
     <div class="wrap">
       <ul class="facts" aria-label="Highlights">
         <li><span class="facts__k">Experience</span><span class="facts__v">4+ years · Siemens Healthineers, CitiusTech, Cisco</span></li>
-        <li><span class="facts__k">Certified</span><span class="facts__v">AZ&#8209;400 · AZ&#8209;104 · AZ&#8209;900 · AWS CCP</span></li>
+        <li><span class="facts__k">Certified</span><span class="facts__v">AZ&#8209;400 · AZ&#8209;104 · AZ&#8209;900 · AWS CCP · nasscom AI</span></li>
         <li><span class="facts__k">Shortlisted</span><span class="facts__v">BITSoM Vertex Builders’ Pitch Fest 2026</span></li>
         <li><span class="facts__k">Hackathons</span><span class="facts__v">Google Cloud, Snowflake, PromptWars</span></li>
       </ul>
@@ -215,20 +218,6 @@
           <ul class="chips"><li>Kubernetes</li><li>FastAPI</li><li>PostgreSQL</li><li>nginx</li><li>HPA</li><li>Kustomize</li></ul>
           <p class="case__links"><a class="link" href="https://github.com/Skrishnreddy/bengaluru-bites-k8s">Repository <span aria-hidden="true">↗</span></a></p>
         </article>
-        <article class="case" id="aws">
-          <p class="mono case__tag">AWS · Infrastructure as code</p>
-          <h3>AWS delivery platform in Terraform</h3>
-          <p class="case__one">An end-to-end AWS setup written as reusable Terraform: databases per environment, monitoring, an event-driven pipeline and containers on ECS.</p>
-          <ol class="arch" aria-label="Architecture"><li>S3</li><li>Lambda</li><li>DynamoDB + SQS DLQ</li><li>EventBridge</li><li>ECR → ECS Fargate</li></ol>
-          <dl class="case__grid case__grid--sm">
-            <div><dt>Problem</dt><dd>Hand-built AWS environments drift apart and are hard to recreate.</dd></div>
-            <div><dt>What it does</dt><dd>A reusable RDS module with dev, stage and prod stacks; CloudWatch dashboards and alarms; S3 → Lambda → DynamoDB with an SQS dead-letter queue and EventBridge Pipes; ECS Fargate behind an ALB.</dd></div>
-            <div><dt>My part</dt><dd>Wrote the Terraform (about 40 resources) and the delivery pipelines: Jenkins and GitHub Actions both build to ECR and deploy to ECS.</dd></div>
-          </dl>
-          <p class="status"><span class="status__dot" aria-hidden="true"></span>Complete.</p>
-          <ul class="chips"><li>Terraform</li><li>ECS Fargate</li><li>Lambda</li><li>DynamoDB</li><li>CloudWatch</li><li>Jenkins</li></ul>
-          <p class="case__links"><a class="link" href="https://github.com/Skrishnreddy/aws-devops-assignment">Repository <span aria-hidden="true">↗</span></a></p>
-        </article>
         <article class="case" id="hackathon">
           <p class="mono case__tag">Google Cloud AI Builder Cup 2026</p>
           <h3>PandaShield AI, hackathon edition</h3>
@@ -256,9 +245,6 @@
           </li>
           <li>
             <a href="https://github.com/Skrishnreddy/SnowShield-CoCo-Copilot"><span class="more__name">SnowShield</span><span class="more__desc">Snowflake CoCo CLI Hackathon (GCC 2026) demo: a Streamlit risk dashboard that calls Snowflake Cortex. It runs on mock data by default. Experimental.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
-          </li>
-          <li>
-            <a href="https://github.com/Skrishnreddy/mynewapp"><span class="more__name">Spring Boot on EKS</span><span class="more__desc">Learning project: CodeBuild and CodePipeline producing a Docker image, with Kubernetes manifests for Amazon EKS. Experimental.</span><span class="more__arrow" aria-hidden="true">↗</span></a>
           </li>
         </ul>
       </div>
@@ -411,6 +397,7 @@
             <li><span class="rec__year mono">2026</span><span><strong>Speaker, SREday Bangalore</strong><br>AI-Driven SRE: Autonomous Remediation with PandaShield</span></li>
             <li><span class="rec__year mono">2026</span><span><strong>Shortlisted, BITSoM Vertex Builders’ Pitch Fest</strong><br>PandaShield</span></li>
             <li><span class="rec__year mono">2026</span><span><strong>Google Cloud AI Builder Cup</strong><br>PandaShield AI, hackathon edition</span></li>
+            <li><span class="rec__year mono">2026</span><span><strong>Showcased in #MeetTheBuilders</strong><br>PandaShield, by Google Cloud and Hack2skill</span></li>
             <li><span class="rec__year mono">2026</span><span><strong>Snowflake CoCo CLI Hackathon, GCC edition</strong><br>SnowShield</span></li>
             <li><span class="rec__year mono">2026</span><span><strong>Google Cloud Gen AI Academy APAC, cohort 3</strong><br>Gemini Journal</span></li>
           </ul>
@@ -422,6 +409,7 @@
             <li><span class="cert__issuer mono">Microsoft</span><span class="cert__name">Azure Administrator Associate</span><span class="cert__code mono">AZ-104</span></li>
             <li><span class="cert__issuer mono">Microsoft</span><span class="cert__name">Azure Fundamentals</span><span class="cert__code mono">AZ-900</span></li>
             <li><span class="cert__issuer mono">AWS</span><span class="cert__name">Certified Cloud Practitioner</span><span class="cert__code mono">CLF-C02</span></li>
+            <li><span class="cert__issuer mono">nasscom</span><span class="cert__name">AI-Assisted Coding Developer Workshop</span><span class="cert__code mono">2026</span></li>
           </ul>
         </div>
       </div>
