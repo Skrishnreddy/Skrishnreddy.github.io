@@ -67,7 +67,7 @@
 
   /* Live GitHub repositories (progressive enhancement; section stays hidden on failure) */
   var USER = "Skrishnreddy";
-  var SKIP = { "skrishnreddy": 1, "skrishnreddy.github.io": 1, "aegisops-demo-vulnerable-app": 1, "saikrishnag.github.io": 1 };
+  var SKIP = { "skrishnreddy": 1, "skrishnreddy.github.io": 1, "aegisops-demo-vulnerable-app": 1, "saikrishnag.github.io": 1, "mynewapp": 1, "aws-devops-assignment": 1 };
   var box = document.getElementById("github-live");
   var list = document.getElementById("github-list");
   if (!box || !list || !window.fetch) return;
