@@ -1,0 +1,96 @@
+/* Motion layer: hero network, headline reveal, pipeline run, architecture trace,
+   kicker decode, scroll progress, card tilt. Loaded after site.css.
+   Everything here is decorative; content is fully visible without it. */
+
+/* ---------- Scroll progress ---------- */
+.progress {
+  position: fixed; left: 0; top: 0; z-index: 60; height: 2px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--amber));
+  pointer-events: none;
+}
+
+/* ---------- Hero network canvas ---------- */
+.hero__net {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+  -webkit-mask-image: radial-gradient(120% 90% at 70% 30%, #000 35%, transparent 85%);
+          mask-image: radial-gradient(120% 90% at 70% 30%, #000 35%, transparent 85%);
+}
+.hero__net.is-on { opacity: 1; }
+
+/* ---------- Headline reveal ---------- */
+.m-word { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px);
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; }
+.is-revealed .m-word { opacity: 1; transform: none; filter: none; }
+.hero__title em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--accent) 0%, var(--text) 35%, var(--accent) 55%, var(--amber) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 6s ease-in-out infinite;
+}
+.hero__title em .m-word { background: inherit; -webkit-background-clip: text; background-clip: text; }
+@keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+.m-rise { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.is-revealed .m-rise { opacity: 1; transform: none; }
+
+/* ---------- Pipeline run ---------- */
+.flow__steps.m-run li .flow__n { position: relative; transition: transform .3s ease, border-color .3s ease, background .3s ease, color .3s ease, box-shadow .3s ease; }
+.flow__steps.m-run li.is-running .flow__n {
+  border-color: var(--amber); color: var(--amber);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 18%, transparent);
+}
+.flow__steps.m-run li.is-running .flow__n::before {
+  content: ""; position: absolute; inset: -5px; border-radius: 16px;
+  border: 2px solid transparent; border-top-color: var(--amber);
+  animation: spin .9s linear infinite;
+}
+.flow__steps.m-run li.is-done .flow__n {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+.flow__steps.m-run li.is-done .flow__n::after {
+  content: "✓"; position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 11px; font-weight: 700;
+  background: var(--accent); color: var(--accent-ink);
+  animation: pop .35s cubic-bezier(.2,1.6,.4,1);
+}
+.flow__steps.m-run li h3 { transition: color .3s ease; }
+.flow__steps.m-run li.is-running h3 { color: var(--amber); }
+.flow__status.is-running { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, transparent); background: color-mix(in srgb, var(--amber) 10%, transparent); }
+.flow__status.is-running .pulse, .flow__status.is-running .pulse::after { background: var(--amber); border-color: var(--amber); }
+.flow__status .m-status { transition: opacity .25s ease; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* ---------- Architecture trace ---------- */
+.arch.m-trace li { transition: border-color .35s ease, background .35s ease, color .35s ease, box-shadow .35s ease; }
+.arch.m-trace li.is-lit {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 18px -6px var(--accent);
+}
+.arch.m-trace li.is-lit:not(:last-child)::after { animation: nudge .6s ease; }
+@keyframes nudge { 50% { transform: translate(4px, -50%); } }
+
+/* ---------- Kicker decode ---------- */
+.kicker.m-decode { white-space: pre; }
+
+/* ---------- Card tilt + sheen ---------- */
+.case.m-tilt { transform-style: preserve-3d; will-change: transform; transition: transform .25s ease, border-color .2s ease; }
+.certs li { position: relative; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+.certs li::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
+  transform: skewX(-18deg); transition: left .7s ease; pointer-events: none;
+}
+.certs li:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.certs li:hover::after { left: 120%; }
+
+/* ---------- Reduced motion: show everything, still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__net, .progress { display: none; }
+  .m-word, .m-rise { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .hero__title em { animation: none; }
+}
