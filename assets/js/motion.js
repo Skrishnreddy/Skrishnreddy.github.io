@@ -57,7 +57,21 @@
           });
           child.parentNode.replaceChild(frag, child);
         } else if (child.nodeType === 1) {
-          split(child);
+          /* Keep a highlighted phrase whole, and glue any punctuation that follows it. */
+          var wrap = doc.createElement("span");
+          wrap.className = "m-word m-word--phrase";
+          wrap.style.transitionDelay = (0.08 + wordIndex * 0.045).toFixed(3) + "s";
+          wordIndex += 2;
+          child.parentNode.insertBefore(wrap, child);
+          wrap.appendChild(child);
+          var next = wrap.nextSibling;
+          if (next && next.nodeType === 3) {
+            var m = next.textContent.match(/^[,.;:!?]+/);
+            if (m) {
+              wrap.appendChild(doc.createTextNode(m[0]));
+              next.textContent = next.textContent.slice(m[0].length);
+            }
+          }
         }
       });
     })(title);
