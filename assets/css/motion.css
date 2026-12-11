@@ -30,7 +30,7 @@
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: shimmer 6s ease-in-out infinite;
 }
-.hero__title em .m-word { background: inherit; -webkit-background-clip: text; background-clip: text; }
+.m-word--phrase { white-space: nowrap; }
 @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
 .m-rise { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
